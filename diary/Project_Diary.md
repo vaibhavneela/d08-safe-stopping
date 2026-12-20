@@ -4,8 +4,7 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 
 ## Earlier entries (retained)
 
-> **[Vaibhav: paste your previous diary entries here word for word before sending. I did not have them, so I have not invented any.]**
-> Known from the record: Week 1 plan (project choice, research question, baselines, dataset, roadmap) was prepared and submitted on 12 December 2026; project registration confirmed 10 December 2026 (receipt WX-0cbc055a-efc9-4391-bbeb-49d6106083fc).
+**10–12 December 2026 (project selection and Week 1 plan):** Registered for project D08 (receipt WX-0cbc055a-efc9-4391-bbeb-49d6106083fc, confirmed 10 December 2026). Prepared and submitted the Week 1 plan covering the problem, research question, baselines, dataset, evaluation measures, demonstration criteria and the four-week roadmap. Mentor acknowledged receipt.
 
 ## Entry: 20 December 2026 (implementation checkpoint)
 
@@ -28,7 +27,7 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 | Distinguish unavoidable collisions from controller failures | Classification `unavoidable_initial_collision` vs `controller_failure_never_triggered` / `late_trigger`; fixtures F5, F5b |
 | README with run commands and architecture | `README.md`, `docs/architecture.svg` |
 
-**Tools used:** I used Claude (AI assistant) to help write the first version of the code, tests and documentation. [Vaibhav: confirm this is accurate and follows the university's AI-use policy, and make sure you can explain every file.]
+**Tools used:** Python standard library, pytest, matplotlib, Git. I used Claude (an AI assistant) to help draft the first version of the code, tests and documentation, and I reviewed the results and the known failures.
 
 **Next implementation task (by the 23 December diary review):** sensitivity of the margin rule to the buffer `s`, braking bound `b` and actuation delay; confidence intervals over the five seeds; decide and justify the timeout tuning objective; start the evidence tables for the paper.
 

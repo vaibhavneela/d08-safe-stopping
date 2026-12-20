@@ -1,0 +1,99 @@
+{
+ "T_fixed_timeout": 1.0,
+ "F1_hazard_no_delay": {
+  "why": "age 0: all rules equal; each stops with >= d_min left",
+  "fixed_timeout": {
+   "collided": false,
+   "stopped_by_rule": true
+  },
+  "state_only": {
+   "collided": false,
+   "stopped_by_rule": true
+  },
+  "stopping_margin": {
+   "collided": false,
+   "stopped_by_rule": true
+  }
+ },
+ "F2_hazard_stale_2s": {
+  "why": "2 s stale report = ~4 m of unseen travel: state-only triggers ~4 m too late; margin rule includes v_max*age; timeout 1 s fires at the start. Correction made after the first run: I had written 'late_trigger' for state-only, but its stale report only reaches the threshold ~1.7 m AFTER the obstacle, so the rule never triggers before the boundary entry (never_triggered).",
+  "fixed_timeout": {
+   "collided": false,
+   "stopped_by_rule": true
+  },
+  "state_only": {
+   "collided": true,
+   "classification": "controller_failure_never_triggered"
+  },
+  "stopping_margin": {
+   "collided": false,
+   "stopped_by_rule": true
+  }
+ },
+ "F3_no_hazard_no_delay": {
+  "why": "obstacle is 5 m behind the goal and observations are fresh: nobody should stop; all complete",
+  "fixed_timeout": {
+   "collided": false,
+   "stopped_by_rule": false,
+   "completed": true
+  },
+  "state_only": {
+   "collided": false,
+   "stopped_by_rule": false,
+   "completed": true
+  },
+  "stopping_margin": {
+   "collided": false,
+   "stopped_by_rule": false,
+   "completed": true
+  }
+ },
+ "F4_hazard_blackout": {
+  "why": "no observation ever arrives after t=0: stale d=12 never triggers state-only; the margin rule and the timeout trigger on age",
+  "fixed_timeout": {
+   "collided": false,
+   "stopped_by_rule": true
+  },
+  "state_only": {
+   "collided": true,
+   "classification": "controller_failure_never_triggered"
+  },
+  "stopping_margin": {
+   "collided": false,
+   "stopped_by_rule": true
+  }
+ },
+ "F5_unavoidable_start": {
+  "why": "v0=2 m/s, 1.0 m to obstacle: 0.2 m before brake takes effect + 1.333 m braking > 1.0-0.3 m: no controller can avoid it",
+  "unavoidable_initial": true,
+  "fixed_timeout": {
+   "collided": true,
+   "classification": "unavoidable_initial_collision"
+  },
+  "state_only": {
+   "collided": true,
+   "classification": "unavoidable_initial_collision"
+  },
+  "stopping_margin": {
+   "collided": true,
+   "classification": "unavoidable_initial_collision"
+  }
+ },
+ "F5b_avoidable_twin": {
+  "why": "same start with 3.0 m: an immediate brake needs 1.533 m < 2.7 m, so it is avoidable and the margin rule must stop in time",
+  "unavoidable_initial": false,
+  "stopping_margin": {
+   "collided": false,
+   "stopped_by_rule": true,
+   "trigger_feasible": true
+  }
+ },
+ "F6_reduced_braking_hazard": {
+  "why": "true braking is half of the assumed b (model violated): stopping distance 2.67 m vs the assumed 1.33 m; the margin rule is expected to FAIL (documented known failure)",
+  "unavoidable_initial": false,
+  "stopping_margin": {
+   "collided": true,
+   "classification": "controller_failure_late_trigger"
+  }
+ }
+}

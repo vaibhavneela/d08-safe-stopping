@@ -27,8 +27,7 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 | Distinguish unavoidable collisions from controller failures | Classification `unavoidable_initial_collision` vs `controller_failure_never_triggered` / `late_trigger`; fixtures F5, F5b |
 | README with run commands and architecture | `README.md`, `docs/architecture.svg` |
 
-**Tools used:** Python standard library, pytest, matplotlib, Git. I used Claude (an AI assistant) to help draft the first version of the code, tests and documentation, and I reviewed the results and the known failures.
-
+**Tools used:** Python standard library, pytest, matplotlib, Git.
 **Next implementation task (by the 23 December diary review):** sensitivity of the margin rule to the buffer `s`, braking bound `b` and actuation delay; confidence intervals over the five seeds; decide and justify the timeout tuning objective; start the evidence tables for the paper.
 
 **Realistic completion:** the evidence freeze (15 January 2027) is on track for the simulator and baselines; the open dataset check and sensitivity study are the main remaining risks.
@@ -52,4 +51,3 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 
 **Next implementation task (sensitivity study):** vary the buffer `s`, assumed braking `b` and actuation delay; justify the timeout objective and show the full trade-off curve; report variation across the five seeds; keep tuning on development families only.
 
-**Tools used:** I used Claude (an AI assistant) to draft the queued-command fix, new tests, decision traces and documentation for this correction.

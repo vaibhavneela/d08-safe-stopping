@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="900" height="430" fill="#fff"/>
+<text x="450" y="24" text-anchor="middle" font-size="16" font-weight="bold">D08 simulator: one step k of an episode (dt = 0.05 s)</text>
+<rect x="30" y="60" width="170" height="70" fill="#eef" stroke="#336"/><text x="115" y="88" text-anchor="middle">scenarios.py</text><text x="115" y="108" text-anchor="middle" font-size="11">seeded scenario: goal, obstacle,</text><text x="115" y="122" text-anchor="middle" font-size="11">delay, loss, bursts, b_true</text>
+<rect x="30" y="180" width="170" height="70" fill="#eef" stroke="#336"/><text x="115" y="208" text-anchor="middle">Channel (sim.py)</text><text x="115" y="228" text-anchor="middle" font-size="11">drop / delay per observation</text><text x="115" y="242" text-anchor="middle" font-size="11">freshest report wins</text>
+<rect x="280" y="180" width="190" height="70" fill="#efe" stroke="#363"/><text x="375" y="208" text-anchor="middle">rules.py (queue-aware)</text><text x="375" y="228" text-anchor="middle" font-size="11">fixed_timeout | state_only |</text><text x="375" y="242" text-anchor="middle" font-size="11">stopping_margin(d_rep, age, v, pending)</text>
+<rect x="280" y="60" width="190" height="70" fill="#efe" stroke="#363"/><text x="375" y="88" text-anchor="middle">Nominal controller</text><text x="375" y="108" text-anchor="middle" font-size="11">uses state after queued cmds</text><text x="375" y="122" text-anchor="middle" font-size="11">at b_nom to stop at the goal</text>
+<rect x="550" y="120" width="150" height="60" fill="#ffe" stroke="#660"/><text x="625" y="146" text-anchor="middle">Command queue</text><text x="625" y="164" text-anchor="middle" font-size="11">actuation delay = 2 steps</text>
+<rect x="550" y="230" width="150" height="70" fill="#fee" stroke="#633"/><text x="625" y="256" text-anchor="middle">dynamics.py</text><text x="625" y="274" text-anchor="middle" font-size="11">exact x, v update,</text><text x="625" y="288" text-anchor="middle" font-size="11">a limited by b_true</text>
+<rect x="740" y="230" width="140" height="70" fill="#eee" stroke="#333"/><text x="810" y="256" text-anchor="middle">Robot state</text><text x="810" y="274" text-anchor="middle" font-size="11">x, v; d = x_obs - x</text>
+<rect x="280" y="340" width="420" height="60" fill="#eee" stroke="#333"/><text x="490" y="364" text-anchor="middle">Outcome classification (sim.evaluate)</text><text x="490" y="383" text-anchor="middle" font-size="11">hazard? unnecessary stop? unavoidable start? never-triggered / late-trigger failure?</text>
+<rect x="30" y="340" width="190" height="60" fill="#eef" stroke="#336"/><text x="125" y="364" text-anchor="middle">run_experiment.py</text><text x="125" y="383" text-anchor="middle" font-size="11">tune T on dev, write results/</text>
+<g stroke="#333" fill="none" marker-end="url(#a)">
+<path d="M115,130 V180"/><path d="M200,215 H280"/><path d="M375,130 V180" stroke-dasharray="4"/><path d="M470,150 H550"/><path d="M470,215 H500 V150" /><path d="M625,180 V230"/><path d="M700,265 H740"/>
+<path d="M810,300 V320 H375 V215" stroke-dasharray="4"/><path d="M490,340 V320" /><path d="M220,370 H280"/></g>
+<text x="500" y="312" font-size="11">true d (generates observations; v measured locally)</text>
+<text x="475" y="143" font-size="11">cmd</text><text x="520" y="205" font-size="11">stop</text>
+</svg>

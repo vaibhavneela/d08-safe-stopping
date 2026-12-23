@@ -32,7 +32,11 @@ def summarise(rows):
         "unsafe_boundary_entries": sum(r["collided"] for r in rows),
         "unnecessary_stops": sum(r["unnecessary_stop"] for r in rows),
         "hazard_episodes": sum(r["hazard"] for r in rows),
-        "task_completion": sum(r["completed"] for r in rows),
+        "completed_without_intervention": sum(r["completed"] for r in rows),
+        "goal_attained_any_way": sum(r["goal_attained"] for r in rows),
+        "unnecessary_stops_that_still_reached_goal": sum(r["unnecessary_stop"] and r["goal_attained"] for r in rows),
+        "speed_limit_violations": sum(not r["speed_limit_ok"] for r in rows),
+        "max_speed_mps": max(r["max_speed"] for r in rows),
         "mean_final_margin_m_when_stopped_safely": round(sum(stopped_safe) / len(stopped_safe), 3) if stopped_safe else None,
         "mean_decision_latency_us": round(sum(r["decision_latency_us"] for r in rows) / n, 3),
         "mean_unknown_state_s": round(sum(r["unknown_state_s"] for r in rows) / n, 3),
@@ -67,7 +71,8 @@ def main(out_dir=None):
             row["split"] = "dev" if s["family"] in DEV_FAMILIES else "test"
             all_rows.append(row)
     cols = ["scenario_id", "family", "split", "rule", "hazard", "collided", "classification", "min_dist",
-            "stopped_by_rule", "stop_time_s", "trigger_feasible", "unnecessary_stop", "completed",
+            "stopped_by_rule", "stop_time_s", "trigger_feasible", "unnecessary_stop", "completed", "goal_attained",
+            "max_speed", "speed_limit_ok",
             "unavoidable_initial", "unknown_state_s", "decision_latency_us", "end_reason", "final_x"]
     with open(os.path.join(out, "episodes.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols); w.writeheader()
@@ -84,7 +89,13 @@ def main(out_dir=None):
             "dev": summarise([x for x in rr if x["split"] == "dev"]),
             "test": summarise([x for x in rr if x["split"] == "test"]),
             "per_family": {f: summarise([x for x in rr if x["family"] == f]) for f in
-                           DEV_FAMILIES + TEST_FAMILIES}}
+                           DEV_FAMILIES + TEST_FAMILIES},
+            "within_declared_braking_bound": summarise([x for x in rr if x["family"] != "reduced_braking"]),
+            "reduced_braking_only": summarise([x for x in rr if x["family"] == "reduced_braking"]),
+            "per_seed_within_bound": {str(sd): {"unsafe": sum(x["collided"] for x in rr if x["family"] != "reduced_braking" and x["scenario_id"].startswith(f"s{sd}_")),
+                                                 "unnecessary": sum(x["unnecessary_stop"] for x in rr if x["family"] != "reduced_braking" and x["scenario_id"].startswith(f"s{sd}_")),
+                                                 "episodes": sum(1 for x in rr if x["family"] != "reduced_braking" and x["scenario_id"].startswith(f"s{sd}_"))}
+                                      for sd in range(5)}}
     # trade-off curves: (a) the two TEST families; (b) the four families where the declared braking bound holds
     sets = {"tradeoff_test": [s for s in scns if s["family"] in TEST_FAMILIES],
             "tradeoff_inbounds": [s for s in scns if s["family"] != "reduced_braking"]}
@@ -128,4 +139,4 @@ if __name__ == "__main__":
         for split in ("dev", "test", "all"):
             m = d[split]
             print(f"{rname:16s} {split:4s} n={m['episodes']:3d} unsafe={m['unsafe_boundary_entries']:3d} "
-                  f"unnecessary={m['unnecessary_stops']:3d} completed={m['task_completion']:3d} {m['classification']}")
+                  f"unnecessary={m['unnecessary_stops']:3d} completed={m['completed_without_intervention']:3d} goal={m['goal_attained_any_way']:3d} speedviol={m['speed_limit_violations']} {m['classification']}")

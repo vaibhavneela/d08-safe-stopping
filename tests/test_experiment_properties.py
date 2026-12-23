@@ -63,3 +63,38 @@ def test_reproducible_same_seed_same_results():
     a = [strip(evaluate(s, StoppingMargin(), P)) for s in SCNS[:40]]
     b = [strip(evaluate(s, StoppingMargin(), P)) for s in generate_all(P)[:40]]
     assert a == b
+
+
+def test_speed_limit_holds_at_every_step_for_all_rules_and_scenarios():
+    """Regression for the 21 Dec finding: queued acceleration commands used to push speed to 2.10 m/s."""
+    from d08sim.sim import run_episode
+    for s in SCNS:
+        for rule in (FixedTimeout(0.1), StateOnly(), StoppingMargin(), None):
+            r = run_episode(s, rule, P)
+            assert r["max_speed"] <= P.v_max + 1e-9, (s["id"], rule)
+            assert r["speed_limit_ok"]
+
+
+def test_trace_matches_untraced_run_and_has_expected_columns():
+    from d08sim.sim import run_episode
+    s = SCNS[0]
+    a = run_episode(s, StoppingMargin(), P)
+    b = run_episode(s, StoppingMargin(), P, trace=True)
+    tr = b.pop("trace")
+    for k in ("decision_latency_us",):
+        a.pop(k), b.pop(k)
+    assert a == b
+    for col in ("report_age_s", "speed_mps", "margin_m", "trigger_reason", "braking_feasible_now",
+                "min_true_clearance_so_far_m"):
+        assert col in tr[0]
+
+
+def test_goal_attained_is_reported_separately_from_completion():
+    from d08sim.sim import run_episode
+    seen = False
+    for s in SCNS:
+        r = evaluate(s, StoppingMargin(), P)
+        if r["unnecessary_stop"]:
+            assert not r["completed"]          # intervened, so not "completed without intervention"
+            seen = seen or r["goal_attained"]
+    assert seen

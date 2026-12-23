@@ -1,0 +1,65 @@
+[
+ {
+  "seed": -1,
+  "idx": 0,
+  "v0": 0.0,
+  "b_true": 1.5,
+  "base_delay_s": 0.0,
+  "loss_p": 0.0,
+  "bursts": [],
+  "channel_seed": 7,
+  "family": "trace",
+  "x_goal": 20.0,
+  "x_obs": 14.0,
+  "id": "T1_fresh_observations"
+ },
+ {
+  "seed": -1,
+  "idx": 0,
+  "v0": 0.0,
+  "b_true": 1.5,
+  "base_delay_s": 0.3,
+  "loss_p": 0.0,
+  "bursts": [],
+  "channel_seed": 7,
+  "family": "trace",
+  "x_goal": 20.0,
+  "x_obs": 14.0,
+  "id": "T2_benign_constant_delay"
+ },
+ {
+  "seed": -1,
+  "idx": 0,
+  "v0": 0.0,
+  "b_true": 1.5,
+  "base_delay_s": 0.1,
+  "loss_p": 0.0,
+  "bursts": [
+   [
+    5.0,
+    6.0,
+    0.4
+   ],
+   [
+    5.6,
+    5.4,
+    0.4
+   ],
+   [
+    6.2,
+    4.8,
+    0.4
+   ],
+   [
+    6.8,
+    4.2,
+    0.4
+   ]
+  ],
+  "channel_seed": 7,
+  "family": "trace",
+  "x_goal": 20.0,
+  "x_obs": 14.0,
+  "id": "T3_increasing_delay_near_boundary"
+ }
+]

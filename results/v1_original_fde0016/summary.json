@@ -1,0 +1,404 @@
+{
+ "params": {
+  "dt": 0.05,
+  "v_max": 2.0,
+  "a_acc": 1.0,
+  "b": 1.5,
+  "b_nom": 1.0,
+  "t_act": 0.1,
+  "s": 0.5,
+  "d_min": 0.3,
+  "goal_tol": 0.5,
+  "t_max": 60.0,
+  "usable_age": 0.5,
+  "k_act": 2,
+  "t_r": 0.15000000000000002
+ },
+ "fixed_timeout_T_tuned_on_dev": 0.1,
+ "tuning_objective": "10*unsafe + unnecessary on dev families (constant_delay, delay_burst, packet_loss)",
+ "dev_families": [
+  "constant_delay",
+  "delay_burst",
+  "packet_loss"
+ ],
+ "test_families": [
+  "reduced_braking",
+  "combined"
+ ],
+ "by_rule": {
+  "fixed_timeout": {
+   "all": {
+    "episodes": 200,
+    "unsafe_boundary_entries": 1,
+    "unnecessary_stops": 99,
+    "hazard_episodes": 100,
+    "task_completion": 1,
+    "mean_final_margin_m_when_stopped_safely": 20.762,
+    "mean_decision_latency_us": 0.47,
+    "mean_unknown_state_s": 0.15,
+    "classification": {
+     "completed": 1,
+     "controller_failure_late_trigger": 1,
+     "safe_stop": 99,
+     "unnecessary_stop": 99
+    }
+   },
+   "dev": {
+    "episodes": 120,
+    "unsafe_boundary_entries": 0,
+    "unnecessary_stops": 59,
+    "hazard_episodes": 60,
+    "task_completion": 1,
+    "mean_final_margin_m_when_stopped_safely": 19.011,
+    "mean_decision_latency_us": 0.462,
+    "mean_unknown_state_s": 0.243,
+    "classification": {
+     "completed": 1,
+     "safe_stop": 60,
+     "unnecessary_stop": 59
+    }
+   },
+   "test": {
+    "episodes": 80,
+    "unsafe_boundary_entries": 1,
+    "unnecessary_stops": 40,
+    "hazard_episodes": 40,
+    "task_completion": 0,
+    "mean_final_margin_m_when_stopped_safely": 23.4,
+    "mean_decision_latency_us": 0.483,
+    "mean_unknown_state_s": 0.011,
+    "classification": {
+     "controller_failure_late_trigger": 1,
+     "safe_stop": 39,
+     "unnecessary_stop": 40
+    }
+   },
+   "per_family": {
+    "constant_delay": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 19,
+     "hazard_episodes": 20,
+     "task_completion": 1,
+     "mean_final_margin_m_when_stopped_safely": 22.501,
+     "mean_decision_latency_us": 0.506,
+     "mean_unknown_state_s": 0.0,
+     "classification": {
+      "completed": 1,
+      "safe_stop": 20,
+      "unnecessary_stop": 19
+     }
+    },
+    "delay_burst": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "task_completion": 0,
+     "mean_final_margin_m_when_stopped_safely": 10.148,
+     "mean_decision_latency_us": 0.377,
+     "mean_unknown_state_s": 0.73,
+     "classification": {
+      "safe_stop": 20,
+      "unnecessary_stop": 20
+     }
+    },
+    "packet_loss": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "task_completion": 0,
+     "mean_final_margin_m_when_stopped_safely": 24.472,
+     "mean_decision_latency_us": 0.501,
+     "mean_unknown_state_s": 0.0,
+     "classification": {
+      "safe_stop": 20,
+      "unnecessary_stop": 20
+     }
+    },
+    "reduced_braking": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 1,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "task_completion": 0,
+     "mean_final_margin_m_when_stopped_safely": 23.47,
+     "mean_decision_latency_us": 0.49,
+     "mean_unknown_state_s": 0.0,
+     "classification": {
+      "controller_failure_late_trigger": 1,
+      "safe_stop": 19,
+      "unnecessary_stop": 20
+     }
+    },
+    "combined": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "task_completion": 0,
+     "mean_final_margin_m_when_stopped_safely": 23.333,
+     "mean_decision_latency_us": 0.476,
+     "mean_unknown_state_s": 0.022,
+     "classification": {
+      "safe_stop": 20,
+      "unnecessary_stop": 20
+     }
+    }
+   }
+  },
+  "state_only": {
+   "all": {
+    "episodes": 200,
+    "unsafe_boundary_entries": 72,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 100,
+    "task_completion": 100,
+    "mean_final_margin_m_when_stopped_safely": 0.379,
+    "mean_decision_latency_us": 0.36,
+    "mean_unknown_state_s": 3.652,
+    "classification": {
+     "completed": 100,
+     "controller_failure_late_trigger": 58,
+     "controller_failure_never_triggered": 14,
+     "safe_stop": 28
+    }
+   },
+   "dev": {
+    "episodes": 120,
+    "unsafe_boundary_entries": 35,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 60,
+    "task_completion": 60,
+    "mean_final_margin_m_when_stopped_safely": 0.369,
+    "mean_decision_latency_us": 0.361,
+    "mean_unknown_state_s": 3.573,
+    "classification": {
+     "completed": 60,
+     "controller_failure_late_trigger": 25,
+     "controller_failure_never_triggered": 10,
+     "safe_stop": 25
+    }
+   },
+   "test": {
+    "episodes": 80,
+    "unsafe_boundary_entries": 37,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 40,
+    "task_completion": 40,
+    "mean_final_margin_m_when_stopped_safely": 0.464,
+    "mean_decision_latency_us": 0.36,
+    "mean_unknown_state_s": 3.771,
+    "classification": {
+     "completed": 40,
+     "controller_failure_late_trigger": 33,
+     "controller_failure_never_triggered": 4,
+     "safe_stop": 3
+    }
+   },
+   "per_family": {
+    "constant_delay": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 18,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.449,
+     "mean_decision_latency_us": 0.355,
+     "mean_unknown_state_s": 8.971,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 8,
+      "controller_failure_never_triggered": 10,
+      "safe_stop": 2
+     }
+    },
+    "delay_burst": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 1,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.366,
+     "mean_decision_latency_us": 0.368,
+     "mean_unknown_state_s": 1.059,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 1,
+      "safe_stop": 19
+     }
+    },
+    "packet_loss": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 16,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.343,
+     "mean_decision_latency_us": 0.358,
+     "mean_unknown_state_s": 0.689,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 16,
+      "safe_stop": 4
+     }
+    },
+    "reduced_braking": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 20,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": null,
+     "mean_decision_latency_us": 0.367,
+     "mean_unknown_state_s": 0.114,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 20
+     }
+    },
+    "combined": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 17,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.464,
+     "mean_decision_latency_us": 0.353,
+     "mean_unknown_state_s": 7.429,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 13,
+      "controller_failure_never_triggered": 4,
+      "safe_stop": 3
+     }
+    }
+   }
+  },
+  "stopping_margin": {
+   "all": {
+    "episodes": 200,
+    "unsafe_boundary_entries": 19,
+    "unnecessary_stops": 5,
+    "hazard_episodes": 100,
+    "task_completion": 95,
+    "mean_final_margin_m_when_stopped_safely": 0.57,
+    "mean_decision_latency_us": 0.398,
+    "mean_unknown_state_s": 3.735,
+    "classification": {
+     "completed": 95,
+     "controller_failure_late_trigger": 19,
+     "safe_stop": 81,
+     "unnecessary_stop": 5
+    }
+   },
+   "dev": {
+    "episodes": 120,
+    "unsafe_boundary_entries": 0,
+    "unnecessary_stops": 2,
+    "hazard_episodes": 60,
+    "task_completion": 58,
+    "mean_final_margin_m_when_stopped_safely": 0.548,
+    "mean_decision_latency_us": 0.4,
+    "mean_unknown_state_s": 3.651,
+    "classification": {
+     "completed": 58,
+     "safe_stop": 60,
+     "unnecessary_stop": 2
+    }
+   },
+   "test": {
+    "episodes": 80,
+    "unsafe_boundary_entries": 19,
+    "unnecessary_stops": 3,
+    "hazard_episodes": 40,
+    "task_completion": 37,
+    "mean_final_margin_m_when_stopped_safely": 0.626,
+    "mean_decision_latency_us": 0.396,
+    "mean_unknown_state_s": 3.86,
+    "classification": {
+     "completed": 37,
+     "controller_failure_late_trigger": 19,
+     "safe_stop": 21,
+     "unnecessary_stop": 3
+    }
+   },
+   "per_family": {
+    "constant_delay": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 2,
+     "hazard_episodes": 20,
+     "task_completion": 18,
+     "mean_final_margin_m_when_stopped_safely": 0.575,
+     "mean_decision_latency_us": 0.398,
+     "mean_unknown_state_s": 9.185,
+     "classification": {
+      "completed": 18,
+      "safe_stop": 20,
+      "unnecessary_stop": 2
+     }
+    },
+    "delay_burst": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.536,
+     "mean_decision_latency_us": 0.413,
+     "mean_unknown_state_s": 1.056,
+     "classification": {
+      "completed": 20,
+      "safe_stop": 20
+     }
+    },
+    "packet_loss": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.529,
+     "mean_decision_latency_us": 0.389,
+     "mean_unknown_state_s": 0.713,
+     "classification": {
+      "completed": 20,
+      "safe_stop": 20
+     }
+    },
+    "reduced_braking": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 19,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "task_completion": 20,
+     "mean_final_margin_m_when_stopped_safely": 0.301,
+     "mean_decision_latency_us": 0.392,
+     "mean_unknown_state_s": 0.115,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 19,
+      "safe_stop": 1
+     }
+    },
+    "combined": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 3,
+     "hazard_episodes": 20,
+     "task_completion": 17,
+     "mean_final_margin_m_when_stopped_safely": 0.64,
+     "mean_decision_latency_us": 0.4,
+     "mean_unknown_state_s": 7.605,
+     "classification": {
+      "completed": 17,
+      "safe_stop": 20,
+      "unnecessary_stop": 3
+     }
+    }
+   }
+  }
+ }
+}

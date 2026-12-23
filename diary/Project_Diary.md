@@ -4,7 +4,7 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 
 ## Earlier entries (retained)
 
-**10–12 December 2026 (project selection and Week 1 plan):** Registered for project D08 (receipt WX-0cbc055a-efc9-4391-bbeb-49d6106083fc, confirmed 10 December 2026). Prepared and submitted the Week 1 plan covering the problem, research question, baselines, dataset, evaluation measures, demonstration criteria and the four-week roadmap. Mentor acknowledged receipt.
+**10-12 December 2026 (project selection and Week 1 plan):** Registered for project D08 (receipt WX-0cbc055a-efc9-4391-bbeb-49d6106083fc, confirmed 10 December 2026). Prepared and submitted the Week 1 plan covering the problem, research question, baselines, dataset, evaluation measures, demonstration criteria and the four-week roadmap. Mentor acknowledged receipt.
 
 ## Entry: 20 December 2026 (implementation checkpoint)
 
@@ -15,7 +15,7 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 - Added the two checks the mentor asked for: feasibility of braking at the trigger moment, and separation of initially unavoidable collisions from controller failures.
 - 38 tests pass; saved fixtures with hand-derived expected results and observed outputs in `results/`.
 
-**Observed results** (200 episodes): stopping-margin 19 unsafe entries (all in the reduced-braking stress family, 0 within the declared braking bound), 5 unnecessary stops; state-only 72 unsafe entries; fixed timeout (T = 0.1 s) 1 unsafe entry but 99 unnecessary stops.
+**Observed results, original run (200 episodes; later corrected, see the 21 December entry):** stopping-margin 19 unsafe entries (all in the reduced-braking stress family, 0 within the declared braking bound), 5 unnecessary stops; state-only 72 unsafe entries; fixed timeout (T = 0.1 s) 1 unsafe entry but 99 unnecessary stops.
 
 **Problems found:** the margin rule fails when real braking is weaker than the assumed value; the tuned timeout collapses to the smallest T; one hand-derived expected value (F2, state-only) was wrong and was corrected. Details in `results/known_failures.md`.
 
@@ -32,3 +32,22 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 **Next implementation task (by the 23 December diary review):** sensitivity of the margin rule to the buffer `s`, braking bound `b` and actuation delay; confidence intervals over the five seeds; decide and justify the timeout tuning objective; start the evidence tables for the paper.
 
 **Realistic completion:** the evidence freeze (15 January 2027) is on track for the simulator and baselines; the open dataset check and sensitivity study are the main remaining risks.
+
+## Entry: 21 December 2026 (response to mentor feedback)
+
+**Feedback received:** Dr. Rajesh ran commit fde0016 (macOS, Python 3.12): all 38 tests passed and all 200 scenarios matched my saved results. He found that the robot's speed exceeded the declared 2.00 m/s limit (2.05 and 2.10 m/s) because two queued acceleration commands took effect after the speed check, so `v_max * age` could underestimate travel. He asked me to account for queued commands, test the speed limit at every step, rerun all three rules on the same saved scenarios, preserve the original results, add decision traces, report goal attainment separately, and align the repository documents and diary.
+
+**How it was addressed**
+| Request | Response |
+|---|---|
+| Account for commands in the queue | Nominal controller and all three rules now use the state after the pending commands (`predict_through_queue`, `reach`); equations in `docs/EQUATIONS.md` |
+| Test the speed limit at every step | Per-step maximum speed saved for every episode; new test over all 200 scenarios x 3 rules; I reproduced his finding first (peak 2.10 m/s, above 2.00 m/s in 200 of 200 margin runs) and the corrected maximum is 2.00 m/s |
+| Rerun all three rules on the same saved scenarios | Done on the unchanged `data/scenarios_200.json`; timeout re-tuned on development families only (T = 0.1 s again) |
+| Preserve the original results | `results/v1_original_fde0016/` |
+| Decision traces (fresh, benign delay, increasing delay) | `docs/DECISION_TRACES.md` and `results/decision_traces/*.csv`, with report age, speed, margin, trigger reason, braking feasibility and minimum true clearance |
+| Corrected results; goal attainment separate | `docs/CORRECTION_NOTE.md`; goal attained 100 / 100 and completed without intervention 98 / 100 for the stopping-margin rule |
+| Reproducible package, documents under docs/, diary without drafting notes | Equations, architecture diagram, correction note and traces are under `docs/`; this diary has no drafting notes; ZIP built from the same tree |
+
+**Corrected results (200 episodes):** stopping-margin rule 0 unsafe entries in the 160 episodes within the braking bound (80 hazards) and 16 unsafe entries in the 40 reduced-braking episodes (20 hazards; originally 19), 2 unnecessary stops (originally 5), both within the 0.5 m goal tolerance. State-only 49 unsafe entries within the bound; fixed timeout 99 unnecessary stops. The zero within the bound is a simulation result under explicit assumptions (declared v_max, braking bound, delays, noiseless reports), not a proof.
+
+**Next implementation task (sensitivity study):** vary the buffer `s`, assumed braking `b` and actuation delay; justify the timeout objective and show the full trade-off curve; report variation across the five seeds; keep tuning on development families only.

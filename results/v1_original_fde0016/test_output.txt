@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/d08
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 38 items
+
+tests/test_dynamics.py::test_constant_velocity_step PASSED               [  2%]
+tests/test_dynamics.py::test_exact_acceleration_from_rest PASSED         [  5%]
+tests/test_dynamics.py::test_many_steps_match_closed_form PASSED         [  7%]
+tests/test_dynamics.py::test_braking_distance_is_exact_and_speed_never_negative PASSED [ 10%]
+tests/test_dynamics.py::test_command_is_limited_by_true_braking PASSED   [ 13%]
+tests/test_dynamics.py::test_forward_brake_feasible_and_infeasible PASSED [ 15%]
+tests/test_experiment_properties.py::test_scenario_set_size_and_saved_file_matches_generator PASSED [ 18%]
+tests/test_experiment_properties.py::test_trigger_feasible_implies_no_boundary_entry PASSED [ 21%]
+tests/test_experiment_properties.py::test_collision_after_trigger_means_trigger_was_infeasible PASSED [ 23%]
+tests/test_experiment_properties.py::test_margin_rule_never_enters_boundary_when_braking_bound_holds PASSED [ 26%]
+tests/test_experiment_properties.py::test_margin_rule_fails_when_braking_bound_is_violated_known_failure PASSED [ 28%]
+tests/test_experiment_properties.py::test_state_only_baseline_is_unsafe_under_delay PASSED [ 31%]
+tests/test_experiment_properties.py::test_unavoidable_collisions_are_not_counted_as_controller_failures PASSED [ 34%]
+tests/test_experiment_properties.py::test_reproducible_same_seed_same_results PASSED [ 36%]
+tests/test_fixtures.py::test_fixture_matches_expected[F1_hazard_no_delay-fixed_timeout] PASSED [ 39%]
+tests/test_fixtures.py::test_fixture_matches_expected[F1_hazard_no_delay-state_only] PASSED [ 42%]
+tests/test_fixtures.py::test_fixture_matches_expected[F1_hazard_no_delay-stopping_margin] PASSED [ 44%]
+tests/test_fixtures.py::test_fixture_matches_expected[F2_hazard_stale_2s-fixed_timeout] PASSED [ 47%]
+tests/test_fixtures.py::test_fixture_matches_expected[F2_hazard_stale_2s-state_only] PASSED [ 50%]
+tests/test_fixtures.py::test_fixture_matches_expected[F2_hazard_stale_2s-stopping_margin] PASSED [ 52%]
+tests/test_fixtures.py::test_fixture_matches_expected[F3_no_hazard_no_delay-fixed_timeout] PASSED [ 55%]
+tests/test_fixtures.py::test_fixture_matches_expected[F3_no_hazard_no_delay-state_only] PASSED [ 57%]
+tests/test_fixtures.py::test_fixture_matches_expected[F3_no_hazard_no_delay-stopping_margin] PASSED [ 60%]
+tests/test_fixtures.py::test_fixture_matches_expected[F4_hazard_blackout-fixed_timeout] PASSED [ 63%]
+tests/test_fixtures.py::test_fixture_matches_expected[F4_hazard_blackout-state_only] PASSED [ 65%]
+tests/test_fixtures.py::test_fixture_matches_expected[F4_hazard_blackout-stopping_margin] PASSED [ 68%]
+tests/test_fixtures.py::test_fixture_matches_expected[F5_unavoidable_start-fixed_timeout] PASSED [ 71%]
+tests/test_fixtures.py::test_fixture_matches_expected[F5_unavoidable_start-state_only] PASSED [ 73%]
+tests/test_fixtures.py::test_fixture_matches_expected[F5_unavoidable_start-stopping_margin] PASSED [ 76%]
+tests/test_fixtures.py::test_fixture_matches_expected[F5b_avoidable_twin-stopping_margin] PASSED [ 78%]
+tests/test_fixtures.py::test_fixture_matches_expected[F6_reduced_braking_hazard-stopping_margin] PASSED [ 81%]
+tests/test_fixtures.py::test_unavoidable_flag PASSED                     [ 84%]
+tests/test_rules.py::test_derived_parameters PASSED                      [ 86%]
+tests/test_rules.py::test_margin_formula_hand_value PASSED               [ 89%]
+tests/test_rules.py::test_state_only_ignores_age PASSED                  [ 92%]
+tests/test_rules.py::test_margin_rule_reacts_to_age PASSED               [ 94%]
+tests/test_rules.py::test_fixed_timeout_triggers_on_age_only_after_T PASSED [ 97%]
+tests/test_rules.py::test_all_rules_agree_when_age_is_zero PASSED        [100%]
+
+============================== 38 passed in 0.82s ==============================

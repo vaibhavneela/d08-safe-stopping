@@ -38,3 +38,10 @@ def forward_brake(x: float, v: float, pending: List[float], x_o: float,
     x += braking_distance(v, b_true)
     d_final = x_o - x
     return d_final >= d_min, d_final
+
+
+def predict_through_queue(x: float, v: float, pending: List[float], b: float, dt: float) -> Tuple[float, float]:
+    """State (x, v) after the commands already in flight have taken effect (braking limited to b)."""
+    for cmd in pending:
+        x, v = apply_cmd(x, v, cmd, b, dt)
+    return x, v

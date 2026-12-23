@@ -51,3 +51,5 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 **Corrected results (200 episodes):** stopping-margin rule 0 unsafe entries in the 160 episodes within the braking bound (80 hazards) and 16 unsafe entries in the 40 reduced-braking episodes (20 hazards; originally 19), 2 unnecessary stops (originally 5), both within the 0.5 m goal tolerance. State-only 49 unsafe entries within the bound; fixed timeout 99 unnecessary stops. The zero within the bound is a simulation result under explicit assumptions (declared v_max, braking bound, delays, noiseless reports), not a proof.
 
 **Next implementation task (sensitivity study):** vary the buffer `s`, assumed braking `b` and actuation delay; justify the timeout objective and show the full trade-off curve; report variation across the five seeds; keep tuning on development families only.
+
+**Tools used:** I used Claude (an AI assistant) to draft the queued-command fix, new tests, decision traces and documentation for this correction.

@@ -1,7 +1,7 @@
 # D08: Safe stopping when robot observations become stale
 
 Woxsen University in-house internship, project D08. Student: Neela Sri Vaibhav (24WU0104070, III B.Tech AIML, Whales). Mentor: Dr. C. Rajesh Babu.
-Status: **21 December 2026, corrected checkpoint** (speed-limit/queued-command fix after mentor feedback; see [docs/CORRECTION_NOTE.md](docs/CORRECTION_NOTE.md)). Original 20 December results are kept in `results/v1_original_fde0016/`.
+Status: **21 December 2026, corrected checkpoint** (speed-limit/queued-command fix after mentor feedback; see [docs/CORRECTION_NOTE.md](docs/CORRECTION_NOTE.md)). Original 20 December results are kept in `results/v1_original_fde0016/`. The 23 December corrected results are kept in `results/v2_corrected_c0261c3/`. **27 December checkpoint:** the saved nominal (counterfactual) result is now looked up by full scenario content and parameters, not by scenario ID; no reported result changed.
 
 A reproducible 1D simulation of a robot that approaches a goal while an obstacle may lie in its path. The robot learns the obstacle distance only from delayed, lossy reports. Three stopping rules are compared:
 
@@ -22,7 +22,7 @@ git clone <repo-url> d08 && cd d08          # or: unzip D08_checkpoint_20Dec2026
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt             # pytest (required), matplotlib (optional, plots only)
 
-python -m pytest -v                         # 44 tests, ~2 s
+python -m pytest -v                         # 58 tests, ~3 s
 python -m d08sim.run_experiment             # regenerates data/ and results/ (~7 s)
 python -m d08sim.run_fixtures               # observed outputs for the saved test inputs
 python -m d08sim.make_traces                # per-step decision traces -> results/decision_traces/, docs/DECISION_TRACES.md
@@ -43,14 +43,14 @@ d08sim/sim.py             episode loop, delayed/lossy channel, outcome classific
 d08sim/run_experiment.py  tune T on dev families, evaluate all rules, write results/
 d08sim/run_fixtures.py    observed outputs for tests/fixtures
 d08sim/make_traces.py     decision traces (fresh, benign delay, increasing delay)
-tests/                    44 pytest tests;  tests/fixtures = saved inputs + hand-derived expected results
+tests/                    58 pytest tests;  tests/fixtures = saved inputs + hand-derived expected results
 data/scenarios_200.json   the saved 200 scenarios (seeds 0-4)
 results/                  episodes.csv, summary.json, tuning, trade-off CSV/PNG, observed outputs, test log
 ```
 
 ## Scenario seeds and dataset
 
-Synthetic only (my own simulator). Seeds 0-4; each scenario seed is `seed*100000 + family_index*1000 + episode_index` and the channel has its own stored `channel_seed`, so every episode is exactly repeatable. Families: `constant_delay` (0-2 s), `delay_burst`, `packet_loss` (20-90 %), `reduced_braking` (true braking 50-90 % of the assumed b: a *stress test outside the declared bound*), `combined`. Half of the episodes have an obstacle in the path (hazard), half have the obstacle behind the goal (no hazard, so stopping early is an unnecessary stop). The fixed-timeout T is tuned on the dev families (constant_delay, delay_burst, packet_loss) only; reduced_braking and combined are the held-out test families.
+Synthetic only (my own simulator). Seeds 0-4; each scenario seed is `seed*100000 + family_index*1000 + episode_index` and the channel has its own stored `channel_seed`, so every episode is exactly repeatable. Families: `constant_delay` (0-2 s), `delay_burst`, `packet_loss` (20-90 %), `reduced_braking` (true braking 50-90 % of the assumed b: a *stress test outside the declared bound*), `combined`. Half of the episodes have an obstacle in the path (hazard), half have the obstacle behind the goal (no hazard, so stopping early is an unnecessary stop). The fixed-timeout T is tuned on the dev families (constant_delay, delay_burst, packet_loss) only; reduced_braking and combined were not used for tuning, but their results have been inspected during correction, so they are **not an untouched final test set**. Fresh seeds or scenario families are reserved for the final evaluation.
 
 ## Checks required by the mentor
 

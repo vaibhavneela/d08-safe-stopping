@@ -1,0 +1,694 @@
+{
+ "params": {
+  "dt": 0.05,
+  "v_max": 2.0,
+  "a_acc": 1.0,
+  "b": 1.5,
+  "b_nom": 1.0,
+  "t_act": 0.1,
+  "s": 0.5,
+  "d_min": 0.3,
+  "goal_tol": 0.5,
+  "t_max": 60.0,
+  "usable_age": 0.5,
+  "k_act": 2,
+  "t_r": 0.15000000000000002
+ },
+ "fixed_timeout_T_tuned_on_dev": 0.1,
+ "tuning_objective": "10*unsafe + unnecessary on dev families (constant_delay, delay_burst, packet_loss)",
+ "dev_families": [
+  "constant_delay",
+  "delay_burst",
+  "packet_loss"
+ ],
+ "test_families": [
+  "reduced_braking",
+  "combined"
+ ],
+ "by_rule": {
+  "fixed_timeout": {
+   "all": {
+    "episodes": 200,
+    "unsafe_boundary_entries": 1,
+    "unnecessary_stops": 99,
+    "hazard_episodes": 100,
+    "completed_without_intervention": 1,
+    "goal_attained_any_way": 1,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 20.866,
+    "mean_decision_latency_us": 1.925,
+    "mean_unknown_state_s": 0.147,
+    "classification": {
+     "completed": 1,
+     "controller_failure_late_trigger": 1,
+     "safe_stop": 99,
+     "unnecessary_stop": 99
+    }
+   },
+   "dev": {
+    "episodes": 120,
+    "unsafe_boundary_entries": 0,
+    "unnecessary_stops": 59,
+    "hazard_episodes": 60,
+    "completed_without_intervention": 1,
+    "goal_attained_any_way": 1,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 19.171,
+    "mean_decision_latency_us": 1.828,
+    "mean_unknown_state_s": 0.236,
+    "classification": {
+     "completed": 1,
+     "safe_stop": 60,
+     "unnecessary_stop": 59
+    }
+   },
+   "test": {
+    "episodes": 80,
+    "unsafe_boundary_entries": 1,
+    "unnecessary_stops": 40,
+    "hazard_episodes": 40,
+    "completed_without_intervention": 0,
+    "goal_attained_any_way": 0,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 23.42,
+    "mean_decision_latency_us": 2.07,
+    "mean_unknown_state_s": 0.013,
+    "classification": {
+     "controller_failure_late_trigger": 1,
+     "safe_stop": 39,
+     "unnecessary_stop": 40
+    }
+   },
+   "per_family": {
+    "constant_delay": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 19,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 1,
+     "goal_attained_any_way": 1,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 22.502,
+     "mean_decision_latency_us": 2.036,
+     "mean_unknown_state_s": 0.0,
+     "classification": {
+      "completed": 1,
+      "safe_stop": 20,
+      "unnecessary_stop": 19
+     }
+    },
+    "delay_burst": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 0,
+     "goal_attained_any_way": 0,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 10.622,
+     "mean_decision_latency_us": 1.394,
+     "mean_unknown_state_s": 0.709,
+     "classification": {
+      "safe_stop": 20,
+      "unnecessary_stop": 20
+     }
+    },
+    "packet_loss": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 0,
+     "goal_attained_any_way": 0,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 0.7,
+     "mean_final_margin_m_when_stopped_safely": 24.472,
+     "mean_decision_latency_us": 2.055,
+     "mean_unknown_state_s": 0.0,
+     "classification": {
+      "safe_stop": 20,
+      "unnecessary_stop": 20
+     }
+    },
+    "reduced_braking": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 1,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 0,
+     "goal_attained_any_way": 0,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 23.491,
+     "mean_decision_latency_us": 2.114,
+     "mean_unknown_state_s": 0.0,
+     "classification": {
+      "controller_failure_late_trigger": 1,
+      "safe_stop": 19,
+      "unnecessary_stop": 20
+     }
+    },
+    "combined": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 20,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 0,
+     "goal_attained_any_way": 0,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 23.35,
+     "mean_decision_latency_us": 2.027,
+     "mean_unknown_state_s": 0.026,
+     "classification": {
+      "safe_stop": 20,
+      "unnecessary_stop": 20
+     }
+    }
+   },
+   "within_declared_braking_bound": {
+    "episodes": 160,
+    "unsafe_boundary_entries": 0,
+    "unnecessary_stops": 79,
+    "hazard_episodes": 80,
+    "completed_without_intervention": 1,
+    "goal_attained_any_way": 1,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 20.222,
+    "mean_decision_latency_us": 1.878,
+    "mean_unknown_state_s": 0.184,
+    "classification": {
+     "completed": 1,
+     "safe_stop": 80,
+     "unnecessary_stop": 79
+    }
+   },
+   "reduced_braking_only": {
+    "episodes": 40,
+    "unsafe_boundary_entries": 1,
+    "unnecessary_stops": 20,
+    "hazard_episodes": 20,
+    "completed_without_intervention": 0,
+    "goal_attained_any_way": 0,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 23.491,
+    "mean_decision_latency_us": 2.114,
+    "mean_unknown_state_s": 0.0,
+    "classification": {
+     "controller_failure_late_trigger": 1,
+     "safe_stop": 19,
+     "unnecessary_stop": 20
+    }
+   },
+   "per_seed_within_bound": {
+    "0": {
+     "unsafe": 0,
+     "unnecessary": 15,
+     "episodes": 32
+    },
+    "1": {
+     "unsafe": 0,
+     "unnecessary": 16,
+     "episodes": 32
+    },
+    "2": {
+     "unsafe": 0,
+     "unnecessary": 16,
+     "episodes": 32
+    },
+    "3": {
+     "unsafe": 0,
+     "unnecessary": 16,
+     "episodes": 32
+    },
+    "4": {
+     "unsafe": 0,
+     "unnecessary": 16,
+     "episodes": 32
+    }
+   }
+  },
+  "state_only": {
+   "all": {
+    "episodes": 200,
+    "unsafe_boundary_entries": 69,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 100,
+    "completed_without_intervention": 100,
+    "goal_attained_any_way": 100,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.368,
+    "mean_decision_latency_us": 1.353,
+    "mean_unknown_state_s": 3.771,
+    "classification": {
+     "completed": 100,
+     "controller_failure_late_trigger": 51,
+     "controller_failure_never_triggered": 18,
+     "safe_stop": 31
+    }
+   },
+   "dev": {
+    "episodes": 120,
+    "unsafe_boundary_entries": 30,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 60,
+    "completed_without_intervention": 60,
+    "goal_attained_any_way": 60,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.366,
+    "mean_decision_latency_us": 1.353,
+    "mean_unknown_state_s": 3.688,
+    "classification": {
+     "completed": 60,
+     "controller_failure_late_trigger": 18,
+     "controller_failure_never_triggered": 12,
+     "safe_stop": 30
+    }
+   },
+   "test": {
+    "episodes": 80,
+    "unsafe_boundary_entries": 39,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 40,
+    "completed_without_intervention": 40,
+    "goal_attained_any_way": 40,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.419,
+    "mean_decision_latency_us": 1.354,
+    "mean_unknown_state_s": 3.897,
+    "classification": {
+     "completed": 40,
+     "controller_failure_late_trigger": 33,
+     "controller_failure_never_triggered": 6,
+     "safe_stop": 1
+    }
+   },
+   "per_family": {
+    "constant_delay": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 18,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.478,
+     "mean_decision_latency_us": 1.349,
+     "mean_unknown_state_s": 9.27,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 7,
+      "controller_failure_never_triggered": 11,
+      "safe_stop": 2
+     }
+    },
+    "delay_burst": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 2,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.36,
+     "mean_decision_latency_us": 1.365,
+     "mean_unknown_state_s": 1.066,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 1,
+      "controller_failure_never_triggered": 1,
+      "safe_stop": 18
+     }
+    },
+    "packet_loss": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 10,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.356,
+     "mean_decision_latency_us": 1.345,
+     "mean_unknown_state_s": 0.726,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 10,
+      "safe_stop": 10
+     }
+    },
+    "reduced_braking": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 20,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": null,
+     "mean_decision_latency_us": 1.362,
+     "mean_unknown_state_s": 0.116,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 20
+     }
+    },
+    "combined": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 19,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.419,
+     "mean_decision_latency_us": 1.345,
+     "mean_unknown_state_s": 7.678,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 13,
+      "controller_failure_never_triggered": 6,
+      "safe_stop": 1
+     }
+    }
+   },
+   "within_declared_braking_bound": {
+    "episodes": 160,
+    "unsafe_boundary_entries": 49,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 80,
+    "completed_without_intervention": 80,
+    "goal_attained_any_way": 80,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.368,
+    "mean_decision_latency_us": 1.351,
+    "mean_unknown_state_s": 4.685,
+    "classification": {
+     "completed": 80,
+     "controller_failure_late_trigger": 31,
+     "controller_failure_never_triggered": 18,
+     "safe_stop": 31
+    }
+   },
+   "reduced_braking_only": {
+    "episodes": 40,
+    "unsafe_boundary_entries": 20,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 20,
+    "completed_without_intervention": 20,
+    "goal_attained_any_way": 20,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": null,
+    "mean_decision_latency_us": 1.362,
+    "mean_unknown_state_s": 0.116,
+    "classification": {
+     "completed": 20,
+     "controller_failure_late_trigger": 20
+    }
+   },
+   "per_seed_within_bound": {
+    "0": {
+     "unsafe": 9,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "1": {
+     "unsafe": 9,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "2": {
+     "unsafe": 9,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "3": {
+     "unsafe": 10,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "4": {
+     "unsafe": 12,
+     "unnecessary": 0,
+     "episodes": 32
+    }
+   }
+  },
+  "stopping_margin": {
+   "all": {
+    "episodes": 200,
+    "unsafe_boundary_entries": 16,
+    "unnecessary_stops": 2,
+    "hazard_episodes": 100,
+    "completed_without_intervention": 98,
+    "goal_attained_any_way": 100,
+    "unnecessary_stops_that_still_reached_goal": 2,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.578,
+    "mean_decision_latency_us": 1.406,
+    "mean_unknown_state_s": 3.845,
+    "classification": {
+     "completed": 98,
+     "controller_failure_late_trigger": 16,
+     "safe_stop": 84,
+     "unnecessary_stop": 2
+    }
+   },
+   "dev": {
+    "episodes": 120,
+    "unsafe_boundary_entries": 0,
+    "unnecessary_stops": 2,
+    "hazard_episodes": 60,
+    "completed_without_intervention": 58,
+    "goal_attained_any_way": 60,
+    "unnecessary_stops_that_still_reached_goal": 2,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.604,
+    "mean_decision_latency_us": 1.405,
+    "mean_unknown_state_s": 3.756,
+    "classification": {
+     "completed": 58,
+     "safe_stop": 60,
+     "unnecessary_stop": 2
+    }
+   },
+   "test": {
+    "episodes": 80,
+    "unsafe_boundary_entries": 16,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 40,
+    "completed_without_intervention": 40,
+    "goal_attained_any_way": 40,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.512,
+    "mean_decision_latency_us": 1.408,
+    "mean_unknown_state_s": 3.978,
+    "classification": {
+     "completed": 40,
+     "controller_failure_late_trigger": 16,
+     "safe_stop": 24
+    }
+   },
+   "per_family": {
+    "constant_delay": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 2,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 18,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 2,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.685,
+     "mean_decision_latency_us": 1.416,
+     "mean_unknown_state_s": 9.442,
+     "classification": {
+      "completed": 18,
+      "safe_stop": 20,
+      "unnecessary_stop": 2
+     }
+    },
+    "delay_burst": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.559,
+     "mean_decision_latency_us": 1.414,
+     "mean_unknown_state_s": 1.087,
+     "classification": {
+      "completed": 20,
+      "safe_stop": 20
+     }
+    },
+    "packet_loss": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.56,
+     "mean_decision_latency_us": 1.387,
+     "mean_unknown_state_s": 0.739,
+     "classification": {
+      "completed": 20,
+      "safe_stop": 20
+     }
+    },
+    "reduced_braking": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 16,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.324,
+     "mean_decision_latency_us": 1.421,
+     "mean_unknown_state_s": 0.118,
+     "classification": {
+      "completed": 20,
+      "controller_failure_late_trigger": 16,
+      "safe_stop": 4
+     }
+    },
+    "combined": {
+     "episodes": 40,
+     "unsafe_boundary_entries": 0,
+     "unnecessary_stops": 0,
+     "hazard_episodes": 20,
+     "completed_without_intervention": 20,
+     "goal_attained_any_way": 20,
+     "unnecessary_stops_that_still_reached_goal": 0,
+     "speed_limit_violations": 0,
+     "max_speed_mps": 2.0,
+     "mean_final_margin_m_when_stopped_safely": 0.55,
+     "mean_decision_latency_us": 1.395,
+     "mean_unknown_state_s": 7.839,
+     "classification": {
+      "completed": 20,
+      "safe_stop": 20
+     }
+    }
+   },
+   "within_declared_braking_bound": {
+    "episodes": 160,
+    "unsafe_boundary_entries": 0,
+    "unnecessary_stops": 2,
+    "hazard_episodes": 80,
+    "completed_without_intervention": 78,
+    "goal_attained_any_way": 80,
+    "unnecessary_stops_that_still_reached_goal": 2,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.591,
+    "mean_decision_latency_us": 1.403,
+    "mean_unknown_state_s": 4.777,
+    "classification": {
+     "completed": 78,
+     "safe_stop": 80,
+     "unnecessary_stop": 2
+    }
+   },
+   "reduced_braking_only": {
+    "episodes": 40,
+    "unsafe_boundary_entries": 16,
+    "unnecessary_stops": 0,
+    "hazard_episodes": 20,
+    "completed_without_intervention": 20,
+    "goal_attained_any_way": 20,
+    "unnecessary_stops_that_still_reached_goal": 0,
+    "speed_limit_violations": 0,
+    "max_speed_mps": 2.0,
+    "mean_final_margin_m_when_stopped_safely": 0.324,
+    "mean_decision_latency_us": 1.421,
+    "mean_unknown_state_s": 0.118,
+    "classification": {
+     "completed": 20,
+     "controller_failure_late_trigger": 16,
+     "safe_stop": 4
+    }
+   },
+   "per_seed_within_bound": {
+    "0": {
+     "unsafe": 0,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "1": {
+     "unsafe": 0,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "2": {
+     "unsafe": 0,
+     "unnecessary": 0,
+     "episodes": 32
+    },
+    "3": {
+     "unsafe": 0,
+     "unnecessary": 1,
+     "episodes": 32
+    },
+    "4": {
+     "unsafe": 0,
+     "unnecessary": 1,
+     "episodes": 32
+    }
+   }
+  }
+ }
+}

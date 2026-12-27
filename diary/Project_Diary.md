@@ -51,3 +51,41 @@ Neela Sri Vaibhav, 24WU0104070, III B.Tech AIML, Whales. Mentor: Dr. C. Rajesh B
 
 **Next implementation task (sensitivity study):** vary the buffer `s`, assumed braking `b` and actuation delay; justify the timeout objective and show the full trade-off curve; report variation across the five seeds; keep tuning on development families only.
 
+## Entry: 27 December 2026 (runnable corrected checkpoint)
+
+**Mentor feedback received on 23 December:** commit c0261c3 was run independently; all 44 tests passed and all 600 episode records matched apart from latency. The speed-limit correction was verified. Requested next: sensitivity study, justified timeout objective, per-seed variation, a stronger nominal-result cache, and a fresh final evaluation set. The revised schedule is first draft by 3 January, final evaluation by 10 January and submission by 15 January 2027.
+
+**Correction made (base commit c0261c3)**
+
+- Problem: the saved nominal result was looked up by scenario ID and parameters. If a scenario was changed but kept its ID, an old result could be reused and the outcome mislabelled.
+- Fix: the lookup key in `d08sim/sim.py` now uses the full scenario content plus the parameters.
+- Tests: 14 new test cases in `tests/test_nominal_cache.py`.
+
+**Run commands**
+
+```
+python -m pytest -v
+python -m d08sim.run_experiment
+python -m d08sim.run_fixtures
+```
+
+**Expected and observed results**
+
+| Check | Expected | Observed |
+|---|---|---|
+| New tests on the old code | Fail where the stale result is reused | 11 of 14 failed |
+| All tests after the fix | All pass | 58 of 58 passed |
+| Rerun of 200 scenarios x 3 rules | Same as c0261c3, because no saved scenario shares an ID | 600 of 600 records identical apart from latency |
+| Stopping-margin rule, 160 within-bound episodes (80 hazards) | 0 unsafe entries | 0 |
+| Stopping-margin rule, 40 reduced-braking episodes (20 hazards) | 16 unsafe entries | 16 |
+
+**Limitations:** these are simulation findings under the declared speed, braking and delay assumptions, not a safety proof. The reduced-braking and combined families have now been inspected, so they are not an untouched final test set. The sensitivity study, timeout justification and uncertainty analysis are not done yet.
+
+**Next tasks**
+
+| Date | Task |
+|---|---|
+| 28-30 December | Sensitivity study (buffer, assumed braking, actuation delay) on development scenarios; timeout objective; per-seed variation; initial comparison tables; independent label checks; related-work comparison |
+| 3 January | Complete first manuscript draft with evidence folder |
+| 4-10 January | Mentor comments; final evaluation on fresh reserved seeds; evidence freeze |
+| 11-15 January | Venue checks, mentor clearance and submission |

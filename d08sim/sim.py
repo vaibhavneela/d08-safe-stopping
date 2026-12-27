@@ -1,4 +1,5 @@
 """Seeded episode simulator: robot + delayed/lossy observation channel + one stopping rule."""
+import json
 import random
 import time
 from typing import Dict, List, Optional
@@ -133,9 +134,15 @@ def run_episode(scn: Dict, rule: Optional[Rule], p: Params = Params(), trace: bo
 _NOMINAL_CACHE: Dict = {}
 
 
+def nominal_key(scn: Dict, p: Params):
+    """Cache key from the FULL scenario content plus the parameters (not just the scenario id), so a scenario
+    that is changed while keeping its id can never pick up an old nominal result."""
+    return json.dumps(scn, sort_keys=True), p
+
+
 def nominal_is_hazard(scn: Dict, p: Params = Params()) -> bool:
     """Counterfactual: would the nominal controller (no obstacle-stop rule) enter the unsafe boundary?"""
-    key = (scn["id"], p)
+    key = nominal_key(scn, p)
     if key not in _NOMINAL_CACHE:
         _NOMINAL_CACHE[key] = run_episode(scn, None, p)["collided"]
     return _NOMINAL_CACHE[key]

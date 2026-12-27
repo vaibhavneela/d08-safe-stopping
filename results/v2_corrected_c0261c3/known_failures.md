@@ -1,0 +1,11 @@
+# Known failures and limitations (updated 21 Dec 2026; original note kept in `v1_original_fde0016/`)
+
+1. **Speed limit exceeded in the first version (fixed).** Queued acceleration commands pushed speed to 2.10 m/s in all 200 runs. Corrected on 21 Dec; see `docs/CORRECTION_NOTE.md`. Speed is now tested at every step.
+2. **Reduced braking breaks the margin rule.** In the 40 `reduced_braking` episodes (true braking 50-90 % of the assumed b; 20 hazards) `stopping_margin` has 16 unsafe entries (originally 19), all `controller_failure_late_trigger`. Expected: the rule assumes the declared braking bound. Fixture F6 reproduces it. Planned: sensitivity to b and s.
+3. **The tuned fixed timeout is degenerate.** With objective `10*unsafe + unnecessary` on the dev families the tuner picks T = 0.1 s, which stops in 99 of 100 no-hazard episodes (1 completes) and has 1 unsafe entry (reduced braking). The weight is my choice and must be justified or varied; the full T sweep (`tradeoff_*.png`) is the fairer comparison.
+4. **`stopping_margin` stops unnecessarily 2 times** (both `constant_delay`; originally 5), because `v_max*age` is conservative at long delays. Both still ended within the 0.5 m goal tolerance. Goal attainment is reported separately from completion without intervention.
+5. **`state_only` fails under delay and loss** (69 unsafe entries; 18 are `never_triggered`: collision before the stale report reaches the threshold).
+6. **Model simplifications.** 1D, one static obstacle, noiseless reports, speed known exactly, initial distance known at t = 0, episode ends at the first unsafe entry, `usable_age` = 0.5 s and `d_min` = 0.3 m are my choices. Decision latency is Python wall-clock time.
+7. **Evidence is limited.** 200 synthetic episodes, 5 seeds, one parameter set. "0 unsafe entries within the declared bound" is a simulation result under explicit assumptions, not a proof. Variation across seeds is in `summary.json` (`per_seed_within_bound`); confidence intervals are not done yet.
+8. **Correction made during testing (20 Dec).** First hand-derived expectation for fixture F2 / state_only said `late_trigger`; the simulator showed `never_triggered`, which is correct. Recorded in `tests/fixtures/expected_results.json`.
+9. **Not yet done:** parameter sensitivity, confidence intervals, a second (open) scenario source, manuscript text.

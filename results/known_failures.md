@@ -1,4 +1,4 @@
-# Known failures and limitations (updated 21 Dec 2026; original note kept in `v1_original_fde0016/`)
+# Known failures and limitations (updated 27 Dec 2026; original note kept in `v1_original_fde0016/`)
 
 1. **Speed limit exceeded in the first version (fixed).** Queued acceleration commands pushed speed to 2.10 m/s in all 200 runs. Corrected on 21 Dec; see `docs/CORRECTION_NOTE.md`. Speed is now tested at every step.
 2. **Reduced braking breaks the margin rule.** In the 40 `reduced_braking` episodes (true braking 50-90 % of the assumed b; 20 hazards) `stopping_margin` has 16 unsafe entries (originally 19), all `controller_failure_late_trigger`. Expected: the rule assumes the declared braking bound. Fixture F6 reproduces it. Planned: sensitivity to b and s.
@@ -9,3 +9,5 @@
 7. **Evidence is limited.** 200 synthetic episodes, 5 seeds, one parameter set. "0 unsafe entries within the declared bound" is a simulation result under explicit assumptions, not a proof. Variation across seeds is in `summary.json` (`per_seed_within_bound`); confidence intervals are not done yet.
 8. **Correction made during testing (20 Dec).** First hand-derived expectation for fixture F2 / state_only said `late_trigger`; the simulator showed `never_triggered`, which is correct. Recorded in `tests/fixtures/expected_results.json`.
 9. **Not yet done:** parameter sensitivity, confidence intervals, a second (open) scenario source, manuscript text.
+10. **Stale nominal result could be reused (fixed 27 Dec).** The cached counterfactual ("would the robot hit the boundary without any stopping rule?") was keyed by scenario ID and parameters. A scenario edited while keeping its ID could pick up the old answer and be mislabelled, for example `safe_stop` instead of `unnecessary_stop`. The key now contains the full scenario content. No published scenario reused an ID, so all 600 episode records are unchanged apart from execution latency. Tests: `tests/test_nominal_cache.py`.
+11. **The current test families have been inspected.** They are kept as the corrected checkpoint and must not be described as an untouched final test set.

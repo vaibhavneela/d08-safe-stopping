@@ -1,7 +1,0 @@
-set,rule,episodes,hazards,unsafe,unsafe_pct,unsafe_lo,unsafe_hi,unavoidable_initial,non_hazards,unnecessary,unnecessary_pct,unnecessary_lo,unnecessary_hi
-within_bound,fixed_timeout,160,80,0,0.0,0.0,4.6,0,80,79,98.8,93.3,99.8
-within_bound,state_only,160,80,49,61.2,50.3,71.2,0,80,0,0.0,0.0,4.6
-within_bound,stopping_margin,160,80,0,0.0,0.0,4.6,0,80,2,2.5,0.7,8.7
-reduced_braking_stress,fixed_timeout,40,20,1,5.0,0.9,23.6,0,20,20,100.0,83.9,100.0
-reduced_braking_stress,state_only,40,20,20,100.0,83.9,100.0,0,20,0,0.0,0.0,16.1
-reduced_braking_stress,stopping_margin,40,20,16,80.0,58.4,91.9,0,20,0,0.0,0.0,16.1

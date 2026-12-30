@@ -89,3 +89,25 @@ python -m d08sim.run_fixtures
 | 3 January | Complete first manuscript draft with evidence folder |
 | 4-10 January | Mentor comments; final evaluation on fresh reserved seeds; evidence freeze |
 | 11-15 January | Venue checks, mentor clearance and submission |
+
+## Entry: 30 December 2026 (sensitivity study, partly complete)
+
+**Work done (base commit cab3753):** added `d08sim/run_sensitivity.py`, `tests/test_sensitivity.py` and `docs/SENSITIVITY.md`. No existing rule, scenario or earlier result was changed.
+
+**Run commands**
+
+```
+python -m pytest -v
+python -m d08sim.run_sensitivity
+```
+
+| Check | Expected | Observed |
+|---|---|---|
+| All tests | All pass | 65 of 65 passed (58 earlier + 7 new) |
+| Sweeps at default values | Same as the 27 December result | Margin rule 0 unsafe, 2 unnecessary in all four sweeps |
+| Margin rule, buffer 0.2 m or less | Not known beforehand | 80/80 unsafe |
+| Margin rule, true braking 80 % of assumed | Not known beforehand | 80/80 unsafe |
+
+**Assistance:** Claude (an AI assistant) wrote and ran the sensitivity script and its tests, and drafted `docs/SENSITIVITY.md` and this entry.
+
+**Still to do:** timeout-weight justification, related-work table, correction-to-evidence table, reserved final scenarios.

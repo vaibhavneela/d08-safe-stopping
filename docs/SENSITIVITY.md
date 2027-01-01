@@ -51,7 +51,7 @@ Objective: `w * unsafe + unnecessary`, on 60 hazards and 60 non-hazards.
 
 The full curve is in `timeout_curve_dev.csv`. T = 0.1 s is also the smallest value in the tested grid.
 
-**Justification of the weight:** _to be written by Vaibhav._
+**Justification of the weight (Vaibhav's choice, w = 3):** I treat an unsafe entry as worse than an unnecessary stop because crossing the 0.3 m boundary could damage goods, shelves or the robot itself. An unnecessary stop costs the whole trip, because in my model a stopped robot does not restart without help. Since both outcomes have a real cost, I weight an unsafe entry as 3 times worse, not hundreds of times worse. On the development scenarios, this weight selects T = 0.1 s, with 0/60 unsafe entries and 59/60 unnecessary stops. The choice does not depend on the exact number: any weight above about 2.3 selects the same timeout, including the weight of 10 used in the original tuning code. I do not consider 59 unnecessary stops out of 60 acceptable in practice. The tuned timeout is safe on these scenarios but not practical, which is why the margin rule is worth studying.
 
 ## Limitations
 

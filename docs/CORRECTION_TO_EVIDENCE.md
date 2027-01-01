@@ -11,6 +11,6 @@
 | Full timeout trade-off | T from 0.1 to 4.0 s, weights 1 to 100 | `results/sensitivity/timeout_curve_dev.csv`, `timeout_weights_dev.csv` | Re-run `python -m d08sim.run_sensitivity` | Done, awaiting review |
 | Fixed-timeout advantage under weak braking, with its cost | Braking ratio 0.8: 10/80 unsafe against 80/80, but 79/80 unnecessary stops | `results/sensitivity/sensitivity.csv` | `per_episode.csv` | Done, awaiting review |
 | Reserved seeds with hashes | 800 scenarios, seeds 1000-1019, not run | `data/reserved/` | `python -m d08sim.make_reserved --check` | Set created; protocol is a draft |
-| Timeout-weight justification | - | `docs/SENSITIVITY.md` | - | **Not done** |
+| Timeout-weight justification | w = 3 chosen on development scenarios, with reasons | `docs/SENSITIVITY.md` | `timeout_weights_dev.csv` | Done, awaiting review |
 | Related-work comparison | - | - | - | **Not done** |
 | Earlier results unchanged | v1 and v2 folders kept | `results/v1_original_fde0016/`, `results/v2_corrected_c0261c3/` | `git diff cab3753 -- results/v1_original_fde0016 results/v2_corrected_c0261c3` is empty | Done |

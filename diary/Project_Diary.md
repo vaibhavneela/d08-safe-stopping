@@ -136,3 +136,9 @@ python -m d08sim.make_reserved --check
 **Assistance:** Claude (an AI assistant) wrote and ran this code and its tests, and drafted the notes and this entry.
 
 **Still to do:** timeout-weight justification, related-work comparison, and confirming the final protocol.
+
+### Update, 1 January 2027 (evening)
+
+- **Timeout weight:** I chose w = 3 and gave my reasons in `docs/SENSITIVITY.md`. Any weight above about 2.3 selects T = 0.1 s, so the earlier results do not change.
+- **Assistance:** Claude explained the options and worded the paragraph. The reasons and the weight are my choices.
+- **Still to do:** related-work comparison, and confirming the final protocol.

@@ -1,0 +1,5 @@
+factor,side,value,scenario_id,s,b_assumed,b_true,t_act,trigger_time_s,report_age_s,speed_mps,margin_m,d_true_at_trigger_m,braking_feasible_at_trigger,min_dist_m,unsafe
+true_braking,below,0.82,s0_constant_delay_0,0.5,1.5,1.23,0.1,11.05,0.1,2.0,-0.016,2.117,False,0.2945,True
+true_braking,above,0.83,s0_constant_delay_0,0.5,1.5,1.245,0.1,11.05,0.1,2.0,-0.016,2.117,True,0.3106,False
+buffer,below,0.28,s0_constant_delay_0,0.28,1.5,1.5,0.1,11.2,0.1,2.0,-0.096,1.817,False,0.297,True
+buffer,above,0.29,s0_constant_delay_0,0.29,1.5,1.5,0.1,11.15,0.1,2.0,-0.006,1.917,True,0.3837,False

@@ -35,7 +35,7 @@ Per seed, within bound (16 hazards and 16 non-hazards each, seeds 0 to 4; `per_s
 | True / assumed braking (default 1.0) | 0.9 and above | 0.8 and below | 2 to 4 |
 | Actuation delay (default 0.1 s, known to the controller) | 0 to 0.8 s | none | 2 to 3 |
 
-**Why the change is so sudden.** The rule plans to stop at distance s from the obstacle, and the unsafe boundary is d_min = 0.3 m. The spare distance is therefore s - d_min = 0.2 m. From 2 m/s, braking at 80 % of the assumed value needs about 0.33 m more than planned, which is over 0.2 m. At 90 % it needs about 0.15 m, which fits.
+**Why it changes.** (Finer steps show a gradual change: see [BOUNDARY_AND_UNCERTAINTY.md](BOUNDARY_AND_UNCERTAINTY.md).) The rule plans to stop at distance s from the obstacle, and the unsafe boundary is d_min = 0.3 m. The spare distance is therefore s - d_min = 0.2 m. From 2 m/s, braking at 80 % of the assumed value needs about 0.33 m more than planned, which is over 0.2 m. At 90 % it needs about 0.15 m, which fits.
 
 With true braking at 80 % of the assumed value, the fixed timeout had 10/80 unsafe entries against 80/80 for the margin rule. It also stopped unnecessarily in 79/80 non-hazard episodes.
 

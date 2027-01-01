@@ -111,3 +111,28 @@ python -m d08sim.run_sensitivity
 **Assistance:** Claude (an AI assistant) wrote and ran the sensitivity script and its tests, and drafted `docs/SENSITIVITY.md` and this entry.
 
 **Still to do:** timeout-weight justification, related-work table, correction-to-evidence table, reserved final scenarios.
+
+## Entry: 1 January 2027 (evidence for the 30 December review)
+
+**Work done (base commit 4533cb6):** per-episode outputs, a fine sweep and paired trajectories at the 0/80 to 80/80 change, clustered uncertainty, reserved scenarios with hashes, and the correction-to-evidence table. The 31 December update was not sent on time.
+
+**Commands**
+
+```
+python -m pytest -v
+python -m d08sim.run_evidence
+python -m d08sim.make_reserved --check
+```
+
+| Check | Expected | Observed |
+|---|---|---|
+| Braking boundary | 0.8696 from the calculation | 7/80 unsafe at 0.86, 0/80 at 0.87 |
+| Buffer boundary | 0.30 m (= d_min) | 7/80 unsafe at 0.29 m, 0/80 at 0.30 m |
+| Per-episode totals | Same as `sensitivity.csv` | Match |
+| All tests | Pass | 72 of 72 passed |
+
+**Correction to the 30 December entry:** the change from 0/80 to 80/80 looked instant only because the steps were coarse. In 0.01 steps it is gradual.
+
+**Assistance:** Claude (an AI assistant) wrote and ran this code and its tests, and drafted the notes and this entry.
+
+**Still to do:** timeout-weight justification, related-work comparison, and confirming the final protocol.
